@@ -230,6 +230,7 @@ window.CONTENT = {
       { icon: "🎵", title: "音频三页播放", desc: "封面 / 章节 / 歌词三页滑动，单行空间感控制栏与自动回中，支持封面取色与内嵌歌词。" },
       { icon: "📡", title: "直播流自适应", desc: "自动识别直播、低延迟缓存配方与断流自愈；底栏改用直播徽标，不误触进度条。" },
       { icon: "💬", title: "段评与内嵌图标（beta）", desc: "书源正文支持段落评论与规则位置的内嵌图标，点开即可看对应讨论。" },
+      { icon: "🗂️", title: "源分组管理", desc: "源管理页与在线列表按分组折叠展示，组内可拖拽排序、移动到分组；导入导出与搜索失败反馈也更清楚。" },
       { icon: "🐞", title: "调试与崩溃日志", desc: "内置崩溃日志页，集中展示异常堆栈，一键复制精准上报。" },
       { icon: "🔞", title: "年龄分级体系", desc: "源可声明年龄分级；18+ 源默认隐藏，可在设置中手动开启，保护未成年人。" },
       { icon: "🧭", title: "新手引导", desc: "首次启动 6 步引导：添加源、关联 Bangumi、隐私与合规、主题与语言、授予权限。" },
@@ -259,6 +260,7 @@ window.CONTENT = {
       { icon: "🎵", title: "Three-page Audio Player", desc: "Cover, chapters and lyrics across three swipeable pages, a single-row spatial control bar with auto re-centre, cover-based colouring and embedded lyrics." },
       { icon: "📡", title: "Adaptive Live Streams", desc: "Live streams are detected automatically, with a low-latency cache profile and self-healing on drops; the control bar shows a LIVE badge instead of a seek bar." },
       { icon: "💬", title: "Paragraph Comments (beta)", desc: "Book-source content supports per-paragraph comments plus inline icons placed by the rules — tap to open the matching discussion." },
+      { icon: "🗂️", title: "Source Groups", desc: "The source manager and online list show collapsible groups with drag ordering and a move-to-group action; imports, exports and search failures are clearer too." },
       { icon: "🐞", title: "Debug & Crash Logs", desc: "A built-in crash-log screen gathers runtime exception stacks so you can copy precise logs when reporting issues." },
       { icon: "🔞", title: "Age Rating System", desc: "Sources can declare an age rating; 18+ sources are hidden by default and can be enabled in Settings — protecting minors." },
       { icon: "🧭", title: "Onboarding", desc: "A 6-step first-run guide: add sources, link Bangumi, privacy & compliance, theme & language, grant permissions." },
@@ -287,7 +289,7 @@ window.CONTENT = {
     channels: {
       repo: "https://github.com/nexhub-app/nexhub",
       stableTag: "v3.6.0",
-      betaTag: "v4.0.0-beta.4",
+      betaTag: "v4.0.0-beta.5",
       mirror: "https://ghfast.top/"
     }
   },
@@ -576,6 +578,7 @@ window.CONTENT = {
         "音视频书源（beta）自动进入媒体栏，章节可直接播放直链",
         "直播流自动识别：低延迟缓存与断流自愈，底栏以直播徽标替代进度条",
         "音频模式三页界面：封面 / 章节 / 歌词，空间感缩放与停稳自动回中",
+        "直播播放再优化：流畅优先配方、HLS 兼容与边缘追回重开",
         "跟随视频自动横竖屏（默认）：按首个视频宽高判定方向，切集重判；竖屏页也有完整底栏",
         "弹幕（DandanPlay）：匹配剧集、关键词过滤、时间偏移等完整设置",
         "多线路按名称分组，一键切换备用线路",
@@ -1183,6 +1186,7 @@ window.CONTENT = {
         "Audio/video sources (beta) land on the media shelf, with direct chapter playback",
         "Live streams are detected automatically: low-latency cache, self-healing on drops, and a LIVE badge instead of a seek bar",
         "Audio mode has three pages — cover / chapters / lyrics — with spatial scaling and auto re-centre when scrolling stops",
+        "Live playback tuned again: smoothness-first profile, HLS compatibility and edge catch-up with reopen",
         "Orientation follows the video (default): decided from the first frame size and re-evaluated per episode, with a full portrait control bar",
         "Danmaku (DandanPlay): episode matching, keyword filters, time offset and a full settings panel",
         "Multiple play lines grouped by name, one tap to switch to a backup",
@@ -2547,7 +2551,7 @@ window.CONTENT = {
       "id": "shuyuan-compat",
       "title": "二十二、书源兼容（Legado 风格规则，beta）",
       "group": "advanced",
-      "body": "应用提供通用的书源兼容层：按源识别规则方言，不把站点写进引擎。导入时保留 ruleData / jsLib / 源变量；规则语法对齐 ElementsSingle / XPath / JSONPath 全集 / textNodes / replaceRegex / @js: / @put 无括号 / bookUrlPattern。\n常用能力：\n· java.ajax/get/post/head 可带自定义头与 followRedirects:false，返回 body / code / headers / cookies / url 等响应元数据；动态参数经确定性重放（记录调用→宿主求值→回填→重跑）。\n· AES/DES/3DES/SHA/HMAC/RSA 常用路径可用；OAEP/EC/CTR/GCM 等明确返回空，不伪造结果。\n· queryTTF / replaceFont 还原字体混淆字符。\n· URL 选项 webView:true 与 webJs 由无头 WebView 取数后回灌规则。\n· exploreUrl 结构化解析出 url/text/button/toggle/select 选项栏，值按源持久化。\n· bookSourceType：0 文本 / 2 漫画（images）/ 1 音频 / 4 视频（媒体栏）。\n登录支持 loginCheckJs + loginUi + WebView；cookie 按源落库回放。少量 Java API 未覆盖（约 2.6% 调用），一律明确降级。\n补充：文件类书源支持下载链接与本地导入（详情页改源文件列表并跟随本地进度）；章节购买 payAction、callBackJs 事件回调与事件位可用；纯 JS org.jsoup.Jsoup.parse + 最小 DOM / CSS 选择器让 jsoup 直调脚本可解析；HTTP 412 时从站点根域取会话 Cookie 重试；音频 / 视频源在阅读器渲染媒体章节播放卡片，音频源内嵌歌词交给播放器。\n再补充：正文支持段评与按规则位置渲染的内嵌图标；源 / 书 / 章节三级 putVariable(key,null) 即删除、整段替换先删后加；cacheBytes 提供二进制缓存；支持 PUT/DELETE/PATCH 与二进制请求体；Java charset 别名表覆盖 GBK / GB18030 / Big5 等；jsoup 补齐 Elements / Element 集合与遍历面；WebView 支持 POST 预取后再渲染回灌。",
+      "body": "应用提供通用的书源兼容层：按源识别规则方言，不把站点写进引擎。导入时保留 ruleData / jsLib / 源变量；规则语法对齐 ElementsSingle / XPath / JSONPath 全集 / textNodes / replaceRegex / @js: / @put 无括号 / bookUrlPattern。\n常用能力：\n· java.ajax/get/post/head 可带自定义头与 followRedirects:false，返回 body / code / headers / cookies / url 等响应元数据；动态参数经确定性重放（记录调用→宿主求值→回填→重跑）。\n· AES/DES/3DES/SHA/HMAC/RSA 常用路径可用；OAEP/EC/CTR/GCM 等明确返回空，不伪造结果。\n· queryTTF / replaceFont 还原字体混淆字符。\n· URL 选项 webView:true 与 webJs 由无头 WebView 取数后回灌规则。\n· exploreUrl 结构化解析出 url/text/button/toggle/select 选项栏，值按源持久化。\n· bookSourceType：0 文本 / 2 漫画（images）/ 1 音频 / 4 视频（媒体栏）。\n登录支持 loginCheckJs + loginUi + WebView；cookie 按源落库回放。少量 Java API 未覆盖（约 2.6% 调用），一律明确降级。\n补充：文件类书源支持下载链接与本地导入（详情页改源文件列表并跟随本地进度）；章节购买 payAction、callBackJs 事件回调与事件位可用；纯 JS org.jsoup.Jsoup.parse + 最小 DOM / CSS 选择器让 jsoup 直调脚本可解析；HTTP 412 时从站点根域取会话 Cookie 重试；音频 / 视频源在阅读器渲染媒体章节播放卡片，音频源内嵌歌词交给播放器。\n再补充：正文支持段评与按规则位置渲染的内嵌图标；源 / 书 / 章节三级 putVariable(key,null) 即删除、整段替换先删后加；cacheBytes 提供二进制缓存；支持 PUT/DELETE/PATCH 与二进制请求体；Java charset 别名表覆盖 GBK / GB18030 / Big5 等；jsoup 补齐 Elements / Element 集合与遍历面；WebView 支持 POST 预取后再渲染回灌。\n本版再补：GB18030 四字节区与 UTF-16 严格解码、正则属性表与 (?x)/(?u) 语义、Jsoup 任意方法与字符集编码、响应元数据与 loginCheck 整体替换、跨阶段缓存按来源隔离、book 在无上下文时为 null、jsLib 失败不缓存成功状态；登录凭据改存系统安全存储。",
       "fields": [
         {
           "k": "ruleData / jsLib / 源变量",
@@ -3229,7 +3233,7 @@ window.CONTENT = {
       "id": "shuyuan-compat",
       "title": "22. Source compatibility (Legado-style rules, beta)",
       "group": "advanced",
-      "body": "The app ships a generic source-compatibility layer: rule dialects are detected per source, and no site is hardcoded into the engine. Import preserves ruleData / jsLib / source variables; syntax aligns with ElementsSingle / XPath / full JSONPath / textNodes / replaceRegex / inline @js: / parentheseless @put / bookUrlPattern.\nCommon abilities:\n· java.ajax/get/post/head accept custom headers and followRedirects:false and return body / code / headers / cookies / url metadata; dynamic arguments go through a deterministic replay (record call → host evaluates → backfill → rerun).\n· AES/DES/3DES/SHA/HMAC and common RSA paths work; OAEP/EC/CTR/GCM explicitly return empty rather than fake results.\n· queryTTF / replaceFont restore font-obfuscated characters.\n· URL option webView:true and webJs fetch via a headless WebView and feed the rendered HTML back into rule parsing.\n· exploreUrl is parsed into url/text/button/toggle/select option bars, persisted per source.\n· bookSourceType: 0 text / 2 comic (images) / 1 audio / 4 video (media shelf).\nLogin supports loginCheckJs + loginUi + WebView; cookies are stored and replayed per source. A small set of Java APIs is uncovered (~2.6% of calls) and degrades explicitly.\nAlso: file sources support download links and local import (the detail page lists source files and follows local progress); chapter purchase payAction, callBackJs events and event bits are available; pure-JS org.jsoup.Jsoup.parse with a minimal DOM / CSS selector set lets jsoup-based scripts parse; on HTTP 412 the session cookie is fetched from the site root and the request retried; audio/video sources render media chapter cards in the reader, and embedded lyrics from audio sources reach the player.\nAlso: the body supports paragraph comments and inline icons placed by rules; putVariable(key,null) deletes at source / book / chapter levels and whole-block replacement deletes before adding; cacheBytes provides a binary cache; PUT/DELETE/PATCH with binary bodies are supported; a Java charset alias table covers GBK / GB18030 / Big5 etc.; jsoup gains the Elements / Element collection and traversal surface; WebView supports POST prefetch before rendering.",
+      "body": "The app ships a generic source-compatibility layer: rule dialects are detected per source, and no site is hardcoded into the engine. Import preserves ruleData / jsLib / source variables; syntax aligns with ElementsSingle / XPath / full JSONPath / textNodes / replaceRegex / inline @js: / parentheseless @put / bookUrlPattern.\nCommon abilities:\n· java.ajax/get/post/head accept custom headers and followRedirects:false and return body / code / headers / cookies / url metadata; dynamic arguments go through a deterministic replay (record call → host evaluates → backfill → rerun).\n· AES/DES/3DES/SHA/HMAC and common RSA paths work; OAEP/EC/CTR/GCM explicitly return empty rather than fake results.\n· queryTTF / replaceFont restore font-obfuscated characters.\n· URL option webView:true and webJs fetch via a headless WebView and feed the rendered HTML back into rule parsing.\n· exploreUrl is parsed into url/text/button/toggle/select option bars, persisted per source.\n· bookSourceType: 0 text / 2 comic (images) / 1 audio / 4 video (media shelf).\nLogin supports loginCheckJs + loginUi + WebView; cookies are stored and replayed per source. A small set of Java APIs is uncovered (~2.6% of calls) and degrades explicitly.\nAlso: file sources support download links and local import (the detail page lists source files and follows local progress); chapter purchase payAction, callBackJs events and event bits are available; pure-JS org.jsoup.Jsoup.parse with a minimal DOM / CSS selector set lets jsoup-based scripts parse; on HTTP 412 the session cookie is fetched from the site root and the request retried; audio/video sources render media chapter cards in the reader, and embedded lyrics from audio sources reach the player.\nAlso: the body supports paragraph comments and inline icons placed by rules; putVariable(key,null) deletes at source / book / chapter levels and whole-block replacement deletes before adding; cacheBytes provides a binary cache; PUT/DELETE/PATCH with binary bodies are supported; a Java charset alias table covers GBK / GB18030 / Big5 etc.; jsoup gains the Elements / Element collection and traversal surface; WebView supports POST prefetch before rendering.\nAlso: GB18030 four-byte ranges and strict UTF-16 decoding, regex property tables with (?x)/(?u) semantics, arbitrary Jsoup methods and charset encoding, response metadata and whole-response loginCheck, per-source cache isolation, null book without context, failed jsLib never cached as applied; login credentials now live in platform secure storage.",
       "fields": [
         {
           "k": "ruleData / jsLib / source vars",
